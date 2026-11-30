@@ -127,6 +127,28 @@
       if(s)setURL(ORIGIN+"/?"+s+"#parts");else if(location.search&&!/[?&](p|car)=/.test(location.search))setURL(ORIGIN+"/"+location.hash)}
     return r};
 
+  /* ---------- підкатегорії: випадаючий список (як вибір моделі) ---------- */
+  var css2=document.createElement("style");
+  css2.textContent=".subcats.mh-dd{border:0;padding:0;margin:-8px 0 22px;align-items:center;gap:12px;flex-wrap:wrap}"+
+    ".subcats.mh-dd .mh-subl{font-size:14px;color:var(--muted,#9aa)}.subcats.mh-dd .mh-subl b{color:var(--fg,#fff);font-weight:600}"+
+    ".subcats.mh-dd .select{min-width:min(340px,100%)}.subcats.mh-dd select{width:100%;padding:14px 44px 14px 18px}"+
+    ".subcats.mh-dd select option{background:#111317;color:#fff}"+
+    "@media (max-width:640px){.subcats.mh-dd .select{flex:1 1 100%}}";
+  document.head.appendChild(css2);
+  if(typeof renderSubcats==="function"){
+    window.renderSubcats=function(){var el=document.getElementById("subcats");if(!el)return;
+      var subs=st.cat!=="Усі"&&SUBCATS[st.cat]||[];
+      if(!subs.length){el.innerHTML="";el.classList.remove("on","mh-dd");return}
+      var cnt={},n=0;PARTS.forEach(function(p){if(p.c===st.cat&&(!st.model||p.m===st.model)){n++;if(p.sc)cnt[p.sc]=(cnt[p.sc]||0)+1}});
+      var h='<span class="mh-subl">Розділ <b>'+esc(st.cat)+'</b>:</span><div class="select"><select id="subSel" aria-label="Підкатегорія"><option value="">Усе — '+esc(st.cat.toLowerCase())+' ('+n+')</option>';
+      subs.forEach(function(x){if(cnt[x])h+='<option value="'+esc(x)+'"'+(st.sub===x?" selected":"")+'>'+esc(x)+' ('+cnt[x]+')</option>'});
+      if(st.sub&&!cnt[st.sub])h+='<option value="'+esc(st.sub)+'" selected>'+esc(st.sub)+' (0)</option>';
+      el.innerHTML=h+'</select></div>';el.classList.add("on","mh-dd")};
+    document.getElementById("subcats").addEventListener("change",function(e){if(e.target.id!=="subSel")return;st.sub=e.target.value;st.page=1;renderParts();
+      var a=document.getElementById("af");if(a&&a.scrollIntoView&&innerWidth<700)a.scrollIntoView({block:"nearest",behavior:"smooth"})});
+    try{renderSubcats()}catch(e){}
+  }
+
   /* кнопка «Поділитися» біля активного фільтра */
   var af=document.getElementById("af"),rs=document.getElementById("afReset");
   if(af&&rs&&!af.querySelector(".mh-afsh")){var fb=document.createElement("button");fb.type="button";fb.className="mh-afsh";fb.innerHTML=ICON+"Поділитися";fb.title="Скопіювати посилання на цей фільтр";af.insertBefore(fb,rs)}
