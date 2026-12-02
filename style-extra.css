@@ -57,4 +57,4 @@
 /* емблема на головній: тінь малюється один раз, а не на кожному кадрі прокрутки */
 .emblem,.emblem .mh{will-change:transform}
 /* іскри на головній — тільки на комп'ютері (на телефоні економимо батарею і плавність) */
-@media (pointer:coarse){#sparks{display:none}}
+#sparks{display:none!important}
