@@ -149,6 +149,25 @@
     try{renderSubcats()}catch(e){}
   }
 
+  /* ---------- сторінки 1 2 3 для списків авто ---------- */
+  var CPER=9,CPG={};
+  function carPager(id){var g=document.getElementById(id);if(!g)return;
+    var items=[].filter.call(g.children,function(x){return x.matches("article")});
+    var old=g.querySelector(":scope>.pager");if(old)old.remove();
+    var pages=Math.ceil(items.length/CPER);if(pages<2){items.forEach(function(x){x.style.display=""});return}
+    var cur=Math.min(Math.max(CPG[id]||1,1),pages);CPG[id]=cur;
+    items.forEach(function(x,i){x.style.display=(i>=(cur-1)*CPER&&i<cur*CPER)?"":"none"});
+    var h='<nav class="pager mh-cpager" aria-label="Сторінки авто"><button type="button" class="pg pg-arr" data-cpg="'+(cur-1)+'"'+(cur===1?" disabled":"")+' aria-label="Попередня сторінка">‹</button>';
+    for(var n=1;n<=pages;n++)h+='<button type="button" class="pg'+(n===cur?" on":"")+'" data-cpg="'+n+'"'+(n===cur?' aria-current="page"':"")+'>'+n+'</button>';
+    h+='<button type="button" class="pg pg-arr" data-cpg="'+(cur+1)+'"'+(cur===pages?" disabled":"")+' aria-label="Наступна сторінка">›</button>';
+    h+='<span class="pg-info">'+((cur-1)*CPER+1)+'–'+Math.min(cur*CPER,items.length)+' з '+items.length+'</span></nav>';
+    g.insertAdjacentHTML("beforeend",h);
+  }
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cpg]");if(!b||b.disabled)return;
+    var g=b.closest(".car-grid");if(!g)return;CPG[g.id]=+b.dataset.cpg;carPager(g.id);
+    var top=g.getBoundingClientRect().top+scrollY-110;scrollTo({top:top,behavior:"smooth"})});
+  ["carGrid","trGrid"].forEach(carPager);
+
   /* кнопка «Поділитися» біля активного фільтра */
   var af=document.getElementById("af"),rs=document.getElementById("afReset");
   if(af&&rs&&!af.querySelector(".mh-afsh")){var fb=document.createElement("button");fb.type="button";fb.className="mh-afsh";fb.innerHTML=ICON+"Поділитися";fb.title="Скопіювати посилання на цей фільтр";af.insertBefore(fb,rs)}
