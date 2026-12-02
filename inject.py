@@ -71,5 +71,6 @@ i=s.rfind('</body>')
 s=s[:i]+'<script src="/terms.js?v=1"></script>\n'+s[i:]
 i=s.rfind('</body>')
 s=s[:i]+'<script src="/link.js?v=3"></script>\n'+s[i:]
+s=s.replace('<a href="#kontakty">Контакти</a></div>','<a href="#kontakty">Контакти</a><a href="/zapchastyny/">Усі запчастини (список)</a></div>',1)
 open('index.html','w',encoding='utf-8').write(s)
 print('ok', len(s))
