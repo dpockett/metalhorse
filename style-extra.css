@@ -58,3 +58,9 @@
 .emblem,.emblem .mh{will-change:transform}
 /* іскри на головній — тільки на комп'ютері (на телефоні економимо батарею і плавність) */
 #sparks{display:none!important}
+
+/* продані авто */
+.pill.sold{color:#ff6b6b;background:rgba(255,90,90,.13)}
+.pill.sold::before{background:#ff6b6b}
+.car:has(.pill.sold){opacity:.78}
+.car:has(.pill.sold) .vis img{filter:grayscale(.9)}
