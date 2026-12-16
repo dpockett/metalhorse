@@ -166,6 +166,9 @@
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-cpg]");if(!b||b.disabled)return;
     var g=b.closest(".car-grid");if(!g)return;CPG[g.id]=+b.dataset.cpg;carPager(g.id);
     var top=g.getBoundingClientRect().top+scrollY-110;scrollTo({top:top,behavior:"smooth"})});
+  /* продані авто — в кінець списку, лічильник «В наявності» без них */
+  (function(){var g=document.getElementById("carGrid");if(g){[].slice.call(g.querySelectorAll(":scope>article")).filter(function(a){return a.querySelector(".pill.sold")}).forEach(function(a){g.appendChild(a)})}
+    try{var n=CARS.filter(function(c){return !c.tag||c.tag[0]!=="sold"}).length;document.querySelectorAll('[data-n="cars"]').forEach(function(e){e.textContent=n})}catch(e){}})();
   ["carGrid","trGrid"].forEach(carPager);
 
   /* кнопка «Поділитися» біля активного фільтра */
